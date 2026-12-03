@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: gopace
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gopace
+    username: gopace_admin
+    password: ${DB_PASSWORD:123456}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+  flyway.enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

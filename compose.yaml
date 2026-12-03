@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: gopace-db
+    environment:
+      POSTGRES_DB: gopace
+      POSTGRES_USER: gopace_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:123456}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - gopace-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gopace_admin -d gopace"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  gopace-data:
