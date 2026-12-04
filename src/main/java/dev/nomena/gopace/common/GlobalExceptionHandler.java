@@ -15,14 +15,14 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
     @ExceptionHandler(RunNotFoundException.class)
     public ProblemDetail handleRunNotFound(RunNotFoundException ex){
-        ProblemDetail pb = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        pb.setTitle("Run not found");
-        return pb;
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Run not found");
+        return problem;
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException ex){
-        ProblemDetail pb = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
         Map<String, String> fieldErrors = ex.getBindingResult().getFieldErrors()
                 .stream()
                 .collect(Collectors.toMap(
@@ -30,7 +30,7 @@ public class GlobalExceptionHandler {
                         FieldError::getDefaultMessage,
                         (a,b) -> a)
                 );
-        pb.setProperty("errors", fieldErrors);
-        return pb;
+        problem.setProperty("errors", fieldErrors);
+        return problem;
     }
 }

@@ -9,5 +9,5 @@ import java.util.Optional;
 public interface RunRepository extends JpaRepository<Run, Long> {
 
     @Query("select r from Run r left join fetch r.laps where r.id = :id")
-    public Optional<Run> findWithLapsById(@Param("id") Long id);
+    Optional<Run> findWithLapsById(@Param("id") Long id);
 }
