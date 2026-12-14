@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: gopace
       POSTGRES_USER: gopace_admin
-      POSTGRES_PASSWORD: ${DB_PASSWORD:123456}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is missing, copy .env.example to .env}
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
