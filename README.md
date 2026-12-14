@@ -23,5 +23,3 @@ The API runs on localhost:8080
 | GET | `/api/runs`      | List runs    | 200 |
 | GET | `/api/runs/{id}` | Run detail   | 200, 404 if missing |
 
-
-##
