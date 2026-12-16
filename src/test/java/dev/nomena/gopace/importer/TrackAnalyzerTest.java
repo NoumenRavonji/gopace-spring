@@ -69,6 +69,16 @@ class TrackAnalyzerTest {
     }
 
     @Test
+    void elevationGain_flatRun_isZero(){
+        TrackPoint pt1 = new TrackPoint(-18.90, 47.50, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
+        TrackPoint pt2 = new TrackPoint(-18.91, 47.50, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
+        List<TrackPoint> points = new ArrayList<>();
+        points.add(pt1);
+        points.add(pt2);
+        assertEquals(0, TrackAnalyzer.elevationGainM(points));
+    }
+
+    @Test
     void avgHr_IgnoreMissingValues(){
         TrackPoint pt1 = new TrackPoint(-18.90, 47.50, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
         TrackPoint pt2 = new TrackPoint(-18.91, 47.50, 120.0, Instant.parse("2026-12-14T06:00:00Z"), null);

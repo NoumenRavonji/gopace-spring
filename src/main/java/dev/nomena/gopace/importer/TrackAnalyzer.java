@@ -68,7 +68,7 @@ public class TrackAnalyzer {
     }
 
     static Integer elevationGainM(List<TrackPoint> points){
-        Integer ele = 0;
+        double gainM = 0;
         if(points == null || points.size() <= 1){
             return null;
         }
@@ -80,10 +80,10 @@ public class TrackAnalyzer {
             TrackPoint point1 = points.get(i - 1);
             TrackPoint point2 = points.get(i);
             if(point1.ele() != null && point2.ele() != null  &&  point2.ele() > point1.ele()){
-                ele += (int) (point2.ele() - point1.ele());
+                gainM += point2.ele() - point1.ele();
             }
         }
-        return ele;
+        return (int) Math.round(gainM);
     }
 
     static Short avgHr(List<TrackPoint> points){
