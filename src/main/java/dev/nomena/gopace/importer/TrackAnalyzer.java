@@ -72,6 +72,10 @@ public class TrackAnalyzer {
         if(points == null || points.size() <= 1){
             return null;
         }
+        //no elevation data
+        if(points.stream().map(TrackPoint::ele).allMatch(Objects::isNull)){
+            return null;
+        }
         for (int i = 1; i < points.size(); i++) {
             TrackPoint point1 = points.get(i - 1);
             TrackPoint point2 = points.get(i);
@@ -79,7 +83,7 @@ public class TrackAnalyzer {
                 ele += (int) (point2.ele() - point1.ele());
             }
         }
-        return ele == 0 ? null : ele;
+        return ele;
     }
 
     static Short avgHr(List<TrackPoint> points){
