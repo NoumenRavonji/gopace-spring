@@ -45,34 +45,35 @@ public class GpxParser implements ActivityParser{
         Instant time = null;
         Short hr = null;
         String currentElement = "";
-
+        boolean inTrkpt = false;
         while(reader.hasNext()){
             int event = reader.next();
             switch (event){
                 case XMLStreamConstants.START_ELEMENT -> {
                     currentElement = reader.getLocalName();
                     if("trkpt".equals(currentElement)){
+                        inTrkpt = true;
                         lat = Double.parseDouble(reader.getAttributeValue(null, "lat"));
                         lon = Double.parseDouble(reader.getAttributeValue(null, "lon"));
                         ele = null;
                         time = null;
-
+                        hr = null;
                     }
                 }
                 case XMLStreamConstants.CHARACTERS ->  {
                     String text = reader.getText().trim();
-                    if(!text.isEmpty() && lat != 0){
+                    if(!text.isEmpty() && inTrkpt){
                         switch (currentElement){
                             case "ele" -> ele = Double.parseDouble(text);
                             case "time" -> time = Instant.parse(text);
+                            case "hr" -> hr = Short.parseShort(text);
                         }
                     }
                 }
                 case XMLStreamConstants.END_ELEMENT -> {
                     if("trkpt".equals(reader.getLocalName()) && lat != 0 && lon != 0){
                         points.add(new TrackPoint(lat, lon, ele, time, hr));
-                        lat = 0;
-                        lon = 0;
+                        inTrkpt = false;
                     }
                     currentElement = "";
                 }

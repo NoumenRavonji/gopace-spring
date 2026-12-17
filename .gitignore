@@ -4,6 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .env
+src/test/.DS_Store
 
 ### STS ###
 .apt_generated

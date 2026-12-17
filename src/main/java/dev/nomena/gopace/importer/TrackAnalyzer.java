@@ -20,9 +20,9 @@ public class TrackAnalyzer {
         Instant startedAt = points.getFirst().time();
         double distanceM = 0;
         int durationS = 0;
-        Integer elevationGainM = null;
-        Short avgHr = null;
-        List<ParsedLap> laps = new ArrayList<>();
+        Integer elevationGainM = TrackAnalyzer.elevationGainM(points);
+        Short avgHr = TrackAnalyzer.avgHr(points);
+        List<ParsedLap> laps = TrackAnalyzer.splitLaps(points);
         for (int i = 1; i < points.size(); i++) {
             TrackPoint point1 = points.get(i - 1);
             TrackPoint point2 = points.get(i);

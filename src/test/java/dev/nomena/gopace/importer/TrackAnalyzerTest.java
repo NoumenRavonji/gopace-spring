@@ -79,6 +79,19 @@ class TrackAnalyzerTest {
     }
 
     @Test
+    void avgHr_fromActivity(){
+        TrackPoint pt1 = new TrackPoint(-18.90, 47.50, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
+        TrackPoint pt2 = new TrackPoint(-18.91, 47.50, 120.0, Instant.parse("2026-12-14T06:00:00Z"), null);
+        TrackPoint pt3 = new TrackPoint(-18.92, 47.50, 110.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 160);
+        List<TrackPoint> points = new ArrayList<>();
+        points.add(pt1);
+        points.add(pt2);
+        points.add(pt3);
+        ParsedActivity activity = new TrackAnalyzer().analyze(points);
+        assertEquals((short)150, activity.avgHr());
+    }
+
+    @Test
     void avgHr_IgnoreMissingValues(){
         TrackPoint pt1 = new TrackPoint(-18.90, 47.50, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
         TrackPoint pt2 = new TrackPoint(-18.91, 47.50, 120.0, Instant.parse("2026-12-14T06:00:00Z"), null);
