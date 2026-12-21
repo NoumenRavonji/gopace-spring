@@ -17,6 +17,9 @@ public class TrackAnalyzer {
         if(points == null || points.size() < 2){
             throw new IllegalArgumentException();
         }
+        if(points.stream().anyMatch(p -> p.time() == null)){
+            throw  new IllegalArgumentException("GPX points must have timestamps");
+        }
         Instant startedAt = points.getFirst().time();
         double distanceM = 0;
         int durationS = 0;
@@ -121,7 +124,7 @@ public class TrackAnalyzer {
                 distanceM = BigDecimal.valueOf(0);
             }
         }
-        if(distanceM.doubleValue() >= 0){
+        if(distanceM.doubleValue() > 0){
             int lastIndex = points.size() - 1;
             TrackPoint point2 = points.getLast();
             durationS = (int) Duration.between( points.get(startIndex).time(), point2.time()).toSeconds();

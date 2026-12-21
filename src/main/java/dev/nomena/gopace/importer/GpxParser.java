@@ -71,7 +71,7 @@ public class GpxParser implements ActivityParser{
                     }
                 }
                 case XMLStreamConstants.END_ELEMENT -> {
-                    if("trkpt".equals(reader.getLocalName()) && lat != 0 && lon != 0){
+                    if("trkpt".equals(reader.getLocalName())){
                         points.add(new TrackPoint(lat, lon, ele, time, hr));
                         inTrkpt = false;
                     }

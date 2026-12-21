@@ -135,4 +135,19 @@ class TrackAnalyzerTest {
         assertEquals(180, laps.get(1).durationS());
 
     }
+
+    @Test
+    void laps_1000boundary(){
+        TrackPoint pt1 = new TrackPoint(0.0, 9.45, 100.0, Instant.parse("2026-12-14T06:00:00Z"), (short) 140);
+        TrackPoint pt2 = new TrackPoint(0.00899322, 9.45, 120.0, Instant.parse("2026-12-14T06:03:00Z"), (short) 140);
+        TrackPoint pt3 = new TrackPoint(0.01798644, 9.45, 110.0, Instant.parse("2026-12-14T06:06:00Z"), (short) 140);
+        List<TrackPoint> points = new ArrayList<>();
+        points.add(pt1);
+        points.add(pt2);
+        points.add(pt3);
+        List<ParsedLap> laps = TrackAnalyzer.splitLaps(points);
+        assertEquals(new BigDecimal("1000.00"), laps.get(0).distanceM());
+        assertEquals(new BigDecimal("1000.00"), laps.get(1).distanceM());
+        assertEquals(2, laps.size());
+    }
 }
