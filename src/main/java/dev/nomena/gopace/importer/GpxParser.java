@@ -8,6 +8,7 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 import java.io.InputStream;
 import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,8 +24,8 @@ public class GpxParser implements ActivityParser{
         List<TrackPoint> points;
         try {
             points = this.readPoints(in);
-        } catch (XMLStreamException e) {
-            throw new RuntimeException(e);
+        } catch (XMLStreamException | NumberFormatException | DateTimeParseException e) {
+            throw new InvalidActivityFileException("Invalid GPX file", e);
         }
         return new TrackAnalyzer().analyze(points);
     }

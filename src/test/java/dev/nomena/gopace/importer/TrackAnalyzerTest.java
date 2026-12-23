@@ -41,7 +41,7 @@ class TrackAnalyzerTest {
         List<TrackPoint> points = new ArrayList<>();
         points.add(pt1);
 
-        assertThrows(IllegalArgumentException.class, () -> trackAnalyzer.analyze(points));
+        assertThrows(InvalidActivityFileException.class, () -> trackAnalyzer.analyze(points));
     }
 
     @Test

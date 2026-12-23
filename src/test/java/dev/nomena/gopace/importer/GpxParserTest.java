@@ -86,8 +86,34 @@ class GpxParserTest {
         InputStream in = new ByteArrayInputStream(gpx.getBytes(StandardCharsets.UTF_8));
         List<TrackPoint> points = new GpxParser().readPoints(in);
 
-        assertThrows(IllegalArgumentException.class, () -> new TrackAnalyzer().analyze(points));
+        assertThrows(InvalidActivityFileException.class, () -> new TrackAnalyzer().analyze(points));
 
+    }
+
+    @Test
+    void invalidTime() throws XMLStreamException {
+        String gpx = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <gpx version="1.1" creator="test"
+             xmlns="http://www.topografix.com/GPX/1/1"
+             xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">
+          <trk><trkseg>
+            <trkpt lat="0.0" lon="9.45">
+              <ele>10.0</ele>
+              <time>not-a-date</time>
+              <extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>140</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions>
+            </trkpt>
+            <trkpt lat="0.005" lon="9.45">
+              <ele>12.0</ele>
+              <time>not-a-date</time>
+              <extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>150</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions>
+            </trkpt>
+          </trkseg></trk>
+        </gpx>
+        """;
+        InputStream in = new ByteArrayInputStream(gpx.getBytes(StandardCharsets.UTF_8));
+
+        assertThrows(InvalidActivityFileException.class, () -> new GpxParser().parse(in));
     }
 
 

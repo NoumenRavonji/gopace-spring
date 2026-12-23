@@ -15,10 +15,10 @@ public class TrackAnalyzer {
 
     public ParsedActivity analyze(List<TrackPoint> points){
         if(points == null || points.size() < 2){
-            throw new IllegalArgumentException();
+            throw new InvalidActivityFileException("Run File should have at least 2 points");
         }
         if(points.stream().anyMatch(p -> p.time() == null)){
-            throw  new IllegalArgumentException("GPX points must have timestamps");
+            throw  new InvalidActivityFileException("GPX points must have timestamps");
         }
         Instant startedAt = points.getFirst().time();
         double distanceM = 0;
